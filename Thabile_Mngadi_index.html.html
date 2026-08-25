@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thabile Mngadi — Marketing Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF0E9;
+    --paper-card:#FBFBF8;
+    --ink:#16211D;
+    --ink-soft:#4B564F;
+    --line:#CBD0C2;
+    --teal:#2F6F5E;
+    --teal-tint:#E3ECE7;
+    --gold:#B8863A;
+    --gold-tint:#F3E9D8;
+    --blue:#3A5A78;
+    --blue-tint:#E4EAEF;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3{font-family:'Archivo',sans-serif; margin:0; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,240,233,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
+  nav .brand{font-family:'Archivo'; font-weight:800; font-size:15px; letter-spacing:0.02em;}
+  nav ul{list-style:none; display:flex; gap:26px; margin:0; padding:0;}
+  nav a{text-decoration:none; font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;}
+  nav a:hover{color:var(--teal);}
+  nav .status{display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--ink-soft);}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px var(--teal-tint);}
+  @media (max-width:720px){ nav ul{display:none;} }
+
+  /* HERO */
+  header.hero{padding:76px 0 56px; border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--teal);}
+  h1.name{font-size:clamp(40px,7vw,72px); font-weight:900; line-height:0.98;}
+  .role-line{font-family:'JetBrains Mono'; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-top:18px;}
+  .role-line b{color:var(--ink); font-weight:600;}
+  p.pitch{max-width:620px; font-size:17px; color:var(--ink-soft); margin-top:22px;}
+  .hero-links{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border:1px solid var(--ink); text-decoration:none;
+    font-size:13px; font-weight:600; letter-spacing:0.02em; color:var(--ink);
+    transition:all .18s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--teal); border-color:var(--teal);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* STAT STRIP */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line);}
+  .stat{padding:22px 24px; border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none;}
+  .stat .num{font-family:'JetBrains Mono'; font-size:24px; font-weight:600; color:var(--teal);}
+  .stat .label{font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-top:4px;}
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr);} .stat:nth-child(3){border-left:none;} }
+
+  section{padding:64px 0;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:34px; gap:20px; border-bottom:1px solid var(--line); padding-bottom:16px;}
+  .section-head h2{font-size:28px; font-weight:800;}
+  .section-head .idx{font-family:'JetBrains Mono'; font-size:12px; color:var(--ink-soft);}
+  .lede{max-width:600px; color:var(--ink-soft); font-size:15px; margin-bottom:36px; margin-top:-16px;}
+
+  /* CASE FILE CARDS */
+  .case{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    margin-bottom:26px;
+    position:relative;
+    display:flex;
+    transition:box-shadow .18s ease, transform .18s ease;
+  }
+  .case:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(22,33,29,0.08);}
+  .case .tab{width:8px; flex-shrink:0;}
+  .case[data-cat="content"] .tab{background:var(--teal);}
+  .case[data-cat="social"] .tab{background:var(--gold);}
+  .case[data-cat="data"] .tab{background:var(--blue);}
+  .case-body{padding:30px 32px; flex:1;}
+  .case-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:6px;}
+  .tag{
+    font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    padding:4px 9px; border-radius:2px; font-weight:600;
+  }
+  .case[data-cat="content"] .tag{background:var(--teal-tint); color:var(--teal);}
+  .case[data-cat="social"] .tag{background:var(--gold-tint); color:var(--gold);}
+  .case[data-cat="data"] .tag{background:var(--blue-tint); color:var(--blue);}
+  .sample-flag{font-family:'JetBrains Mono'; font-size:10.5px; color:var(--ink-soft); border:1px solid var(--line); padding:3px 8px; letter-spacing:0.04em;}
+  .case h3{font-size:21px; margin-top:14px; font-weight:800;}
+  .meta{font-family:'JetBrains Mono'; font-size:12px; color:var(--ink-soft); margin-top:6px; display:flex; gap:18px; flex-wrap:wrap;}
+  .meta span b{color:var(--ink); font-weight:500;}
+  .case-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:22px;}
+  @media (max-width:680px){ .case-grid{grid-template-columns:1fr;} .case{flex-direction:row;} .case-body{padding:22px 20px;} }
+  .case-grid h4{font-size:11.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-soft); margin-bottom:8px; font-family:'JetBrains Mono'; font-weight:600;}
+  .case-grid p{margin:0; font-size:14.5px; color:var(--ink);}
+  .case-note{font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:10px; max-width:640px;}
+  .case-section{margin-top:22px;}
+  .case-section h4{font-size:11.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-soft); margin-bottom:8px; font-family:'JetBrains Mono'; font-weight:600;}
+  .case-section p{margin:0 0 8px 0; font-size:14.5px; color:var(--ink);}
+  .case-section ol, .case-section ul.find-list{margin:0; padding-left:19px; font-size:14.5px; color:var(--ink);}
+  .case-section ol li, .case-section ul.find-list li{margin-bottom:7px;}
+  .case-section ul.find-list{list-style:none; padding-left:0;}
+  .case-section ul.find-list li{padding-left:16px; position:relative;}
+  .case-section ul.find-list li::before{content:'—'; position:absolute; left:0; color:var(--ink-soft);}
+
+  table.sample{width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px;}
+  table.sample th, table.sample td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  table.sample th{background:var(--paper); font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); font-weight:600;}
+
+  .bars{display:flex; align-items:flex-end; gap:10px; height:80px; margin-top:14px; margin-bottom:26px;}
+  .bar{flex:1; background:var(--blue-tint); position:relative; border-top:3px solid var(--blue);}
+  .bar span{position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-family:'JetBrains Mono'; font-size:10px; color:var(--ink-soft);}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding-top:18px; border-top:1px dashed var(--line);}
+  .chip{font-size:12px; padding:5px 11px; border:1px solid var(--line); border-radius:20px; color:var(--ink-soft); background:var(--paper);}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .skill-block{background:var(--paper-card); padding:24px;}
+  .skill-block h4{font-family:'JetBrains Mono'; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal); margin-bottom:14px;}
+  .skill-block ul{margin:0; padding:0; list-style:none;}
+  .skill-block li{font-size:14px; padding:6px 0; border-bottom:1px solid var(--paper); color:var(--ink-soft);}
+  .skill-block li:last-child{border-bottom:none;}
+  @media (max-width:720px){ .skills-grid{grid-template-columns:1fr;} }
+
+  /* EXPERIENCE */
+  .exp-row{display:flex; justify-content:space-between; gap:20px; padding:18px 0; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .exp-row:last-child{border-bottom:none;}
+  .exp-role{font-weight:700; font-size:15.5px;}
+  .exp-org{color:var(--ink-soft); font-size:14px; margin-top:2px;}
+  .exp-date{font-family:'JetBrains Mono'; font-size:12px; color:var(--ink-soft); white-space:nowrap;}
+
+  /* CONTACT */
+  footer{border-top:1px solid var(--line); padding:60px 0 40px;}
+  footer h2{font-size:30px; max-width:520px;}
+  .contact-links{display:flex; gap:16px; margin-top:26px; flex-wrap:wrap;}
+  .fine{margin-top:50px; font-size:12px; color:var(--ink-soft); font-family:'JetBrains Mono';}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .case{transition:none; opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">THABILE MNGADI</div>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="status"><span class="dot"></span> Open to work — Durban, ZA</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Marketing &amp; Analytics</div>
+    <h1 class="name">Thabile<br>Mngadi</h1>
+    <div class="role-line">Content Strategy <b>·</b> Social Media Management <b>·</b> Marketing Data Analysis</div>
+    <p class="pitch">I plan campaigns, run the channels, and read the numbers afterward to prove they worked. This page collects sample work across content strategy, social media management, and analytics — built to show how I think, not just what I studied.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="#work">View the work ↓</a>
+      <a class="btn ghost" href="mailto:ashleythabilemngadi@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/thabile-mngadi-25a747191" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap" style="display:contents;">
+    <div class="stat"><div class="num">2</div><div class="label">Marketing Diplomas (NQF 6 &amp; 7)</div></div>
+    <div class="stat"><div class="num">2yr+</div><div class="label">Applied marketing &amp; internship exp.</div></div>
+    <div class="stat"><div class="num">2</div><div class="label">Certifications: Google Data Analytics &amp; SEO/Web Analytics</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Disciplines covered on this page</div></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Sample Work</h2>
+      <div class="idx">01 / SELECTED PROJECTS</div>
+    </div>
+    <p class="lede">Three self-directed case files, each built the way I'd approach a real brief — a goal, a strategy, and a way to measure whether it worked. Marked <span class="sample-flag" style="display:inline;">SAMPLE</span> because the brands are illustrative; the thinking and tools are exactly what I'd use for a live client.</p>
+
+    <!-- CASE 1 -->
+    <div class="case" data-cat="content">
+      <div class="tab"></div>
+      <div class="case-body">
+        <div class="case-top">
+          <span class="tag">Content Strategy</span>
+          <span class="sample-flag">SAMPLE PROJECT</span>
+        </div>
+        <h3>Tidal &amp; Co. — 30-Day Content Strategy for a Durban Coastal Café</h3>
+        <div class="meta">
+          <span>Client type: <b>Independent café, Durban coastline</b></span>
+          <span>Duration: <b>4-week sprint</b></span>
+          <span>Tools: <b>Canva, Trello, Meta Business Suite, Instagram Insights</b></span>
+        </div>
+        <p class="case-note">Self-directed exercise, run the way I'd run it for a real client — the café is illustrative, the process isn't.</p>
+
+        <div class="case-section">
+          <h4>The Problem</h4>
+          <p>Tidal &amp; Co is a small coffee spot on the Durban coastline. Good coffee, 4.6 stars on Google, loyal regulars — but only 340 followers on Instagram and posts going up whenever the owner remembered, maybe twice a month. The content that did exist wasn't bad, it just wasn't doing anything for the business.</p>
+        </div>
+
+        <div class="case-section">
+          <h4>How I Worked It</h4>
+          <ol>
+            <li>Before planning anything, I needed real numbers instead of a guess. The account wasn't even set up as a business profile, so the first step was switching it over to unlock Instagram Insights.</li>
+            <li>Once I had 30 days of data, I pulled reach and saves per post and cross-checked that against Insights &gt; Audience Activity to see when their followers were actually online.</li>
+            <li>Their audience peaked at 6–8am and 5–7pm. Almost every post so far had gone up around 1pm — right in the dead zone, no matter how good the content was.</li>
+            <li>I also sorted old posts by format. Reels and carousels weren't better quality than the single-image posts, but they were pulling 2–3x the reach on the same page, same audience.</li>
+          </ol>
+        </div>
+
+        <div class="case-section">
+          <h4>What I Found</h4>
+          <ul class="find-list">
+            <li>The content wasn't the problem — the timing was. Posting mid-afternoon was quietly wasting most of the reach the page could have had.</li>
+            <li>No consistent theme meant followers had no reason to expect anything specific from the page, which makes it easy to scroll past.</li>
+          </ul>
+        </div>
+
+        <div class="case-section">
+          <h4>The Solution</h4>
+          <p>Built a 4-week calendar around four pillars — Coastal Mornings, Behind the Counter, Menu Drops, Community Spotlight — scheduled inside the two windows the data pointed to, with reels and carousels prioritized over single images. I also wrote out simple caption templates so the owner could keep the format running without needing a strategist on call.</p>
+        </div>
+
+        <table class="sample">
+          <tr><th>Day</th><th>Pillar</th><th>Format</th><th>Hook</th></tr>
+          <tr><td>Mon, 6:30am</td><td>Coastal Mornings</td><td>Reel</td><td>"6am, before the tourists wake up"</td></tr>
+          <tr><td>Wed, 5:30pm</td><td>Behind the Counter</td><td>Carousel</td><td>How we source our beans, in 4 slides</td></tr>
+          <tr><td>Fri, 6pm</td><td>Menu Drops</td><td>Story + Post</td><td>Weekend special, first 20 orders only</td></tr>
+          <tr><td>Sun, 7am</td><td>Community Spotlight</td><td>Post</td><td>Regular-of-the-week feature</td></tr>
+        </table>
+
+        <div class="case-section">
+          <h4>How I'd Measure It</h4>
+          <p>Reach per post against the pre-strategy baseline, follower growth rate over the 4 weeks, and saves — a decent proxy for "worth coming back to" on a café page.</p>
+        </div>
+
+        <div class="chips">
+          <span class="chip">Content pillars</span>
+          <span class="chip">Instagram Insights analysis</span>
+          <span class="chip">Editorial calendar</span>
+          <span class="chip">Organic growth strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case" data-cat="social">
+      <div class="tab"></div>
+      <div class="case-body">
+        <div class="case-top">
+          <span class="tag">Social Media Management</span>
+          <span class="sample-flag">SAMPLE PROJECT</span>
+        </div>
+        <h3>Alchemy Fitness — Studio Launch Campaign, Umhlanga</h3>
+        <div class="meta">
+          <span>Client type: <b>Boutique fitness studio, pre-launch</b></span>
+          <span>Duration: <b>6-week launch window</b></span>
+          <span>Tools: <b>Hootsuite, Canva, Meta Ads Manager</b></span>
+        </div>
+        <p class="case-note">Self-directed exercise — no real studio behind this one, but the competitor research and numbers below follow how I'd actually approach a launch.</p>
+
+        <div class="case-section">
+          <h4>The Problem</h4>
+          <p>A new boutique studio opening in Umhlanga, going up against five established gyms inside a 3km radius that already had loyal followings. No social presence to start from, no ad history, six weeks until opening day, and a small budget that couldn't be spread thin.</p>
+        </div>
+
+        <div class="case-section">
+          <h4>How I Worked It</h4>
+          <ol>
+            <li>Before writing a single caption, I looked at four direct competitors' Instagram pages — how often they posted, what format, and roughly how each post type performed based on visible likes and comments.</li>
+            <li>Reels of actual workouts outperformed static class flyers on all four pages, sometimes by 3–5x the engagement, regardless of production quality.</li>
+            <li>I checked local hashtags one by one instead of assuming they'd work — a few "local" tags were flooded with spam accounts and dead posts, so I narrowed the list down to ones with genuinely recent, engaged posts.</li>
+            <li>Instead of posting randomly for six weeks, I split the window into three phases so each week had one job: get noticed, get trusted, get signed up.</li>
+          </ol>
+        </div>
+
+        <div class="case-section">
+          <h4>What I Found</h4>
+          <ul class="find-list">
+            <li>Audiences responded to real trainers and real movement, not polished stock-style shots — the opposite of what most of the competitor pages were posting.</li>
+            <li>Narrow, local hashtags brought in fewer impressions than broad ones but noticeably more comments and saves — the kind of engagement that actually signals interest.</li>
+          </ul>
+        </div>
+
+        <div class="case-section">
+          <h4>The Solution</h4>
+          <p>Split content into "proof" (trainer credentials, studio build-out, real workouts) and "pull" (class previews, founding-member offer), scheduled through Hootsuite. Held the boosted-post budget back entirely until the final two weeks, then targeted it to a 5km radius instead of spreading it thin across all six.</p>
+        </div>
+
+        <table class="sample">
+          <tr><th>Week</th><th>Focus</th><th>Key action</th></tr>
+          <tr><td>1–2</td><td>Get noticed</td><td>Studio reveal, trainer intros, countdown</td></tr>
+          <tr><td>3–4</td><td>Get trusted</td><td>Class-format previews, founding-member offer opens</td></tr>
+          <tr><td>5–6</td><td>Get signed up</td><td>Boosted posts (5km radius) + retarget page visitors</td></tr>
+        </table>
+
+        <div class="case-section">
+          <h4>How I'd Measure It</h4>
+          <p>Weekly reach and follower growth, cost per sign-up on the boosted posts in the final two weeks, and DMs or link-in-bio clicks as an early read on real intent to join.</p>
+        </div>
+
+        <div class="chips">
+          <span class="chip">Competitor benchmarking</span>
+          <span class="chip">Hashtag research</span>
+          <span class="chip">Paid boost planning</span>
+          <span class="chip">Phased launch strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case" data-cat="data">
+      <div class="tab"></div>
+      <div class="case-body">
+        <div class="case-top">
+          <span class="tag">Marketing Data Analysis</span>
+          <span class="sample-flag">SAMPLE PROJECT</span>
+        </div>
+        <h3>SEO &amp; Traffic Audit — Local Retail Website</h3>
+        <div class="meta">
+          <span>Client type: <b>Small e-commerce retailer</b></span>
+          <span>Duration: <b>1-week audit</b></span>
+          <span>Tools: <b>Google Analytics (GA4), SEMrush, Search Console, PageSpeed Insights</b></span>
+        </div>
+        <p class="case-note">Self-directed exercise built around a realistic scenario, using the exact method I'd use on a live site — segment first, cross-check the source, then prioritize.</p>
+
+        <div class="case-section">
+          <h4>The Problem</h4>
+          <p>A small online retailer's organic traffic had been flat for three months after a strong start. The client didn't know if it was seasonal, an algorithm shift, or something wrong on their own site — and without knowing which, there was no way to know what to fix first.</p>
+        </div>
+
+        <div class="case-section">
+          <h4>How I Worked It</h4>
+          <ol>
+            <li><b>Started in GA4, split by channel instead of looking at the total.</b> Total sessions looked flat, but that was hiding the real story — organic specifically was down about 18%, while direct and paid traffic had stayed level. That told me it wasn't a demand problem, it was organic-specific.</li>
+            <li><b>Cross-checked that against Search Console.</b> Impressions were about the same as three months earlier, but average position had slipped — 12 product pages had dropped from page 1 down to positions 11–18 for their main keywords. So people were still searching the right terms, the pages just weren't showing up anymore.</li>
+            <li><b>Ran those same 12 pages through PageSpeed Insights.</b> Mobile Largest Contentful Paint averaged 4.2 seconds against Google's 2.5 second benchmark — and it was concentrated on exactly the pages that had lost position. That's not a coincidence Google's ranking systems would ignore.</li>
+            <li><b>Pulled the same 12 keywords in SEMrush to see who was ranking instead.</b> Three competitors had launched dedicated landing pages targeting long-tail, buyer-intent versions of those terms — not just "running shoes," but "waterproof running shoes for trail" — something this client had no pages for at all.</li>
+          </ol>
+        </div>
+
+        <div class="case-section">
+          <h4>What I Found</h4>
+          <ul class="find-list">
+            <li>The drop was organic-only, isolated by comparing channels in GA4 rather than reading total sessions at face value.</li>
+            <li>Position loss was concentrated on 12 pages and matched a technical performance issue, not a content or relevance problem.</li>
+            <li>Competitors were capturing long-tail, buyer-intent searches this client wasn't targeting at all — a gap, not a ranking fight.</li>
+          </ul>
+        </div>
+
+        <div class="case-section">
+          <h4>The Solution</h4>
+          <p>Prioritized fixes by impact against effort instead of tackling everything at once, so the client could see quick wins alongside the bigger build:</p>
+        </div>
+
+        <table class="sample">
+          <tr><th>Finding</th><th>Impact</th><th>Effort</th><th>Recommendation</th></tr>
+          <tr><td>Mobile LCP of 4.2s on the 12 affected pages</td><td>High</td><td>Medium</td><td>Compress and lazy-load images on those templates</td></tr>
+          <tr><td>Missing meta descriptions on 40% of pages</td><td>Medium</td><td>Low</td><td>Roll out a template-based meta description across the catalog</td></tr>
+          <tr><td>No pages targeting long-tail buyer-intent terms</td><td>High</td><td>High</td><td>Build dedicated landing pages for the 12 tracked terms</td></tr>
+        </table>
+
+        <div class="bars">
+          <div class="bar" style="height:35%;"><span>Direct</span></div>
+          <div class="bar" style="height:58%;"><span>Organic</span></div>
+          <div class="bar" style="height:25%;"><span>Social</span></div>
+          <div class="bar" style="height:15%;"><span>Referral</span></div>
+        </div>
+        <p class="case-note" style="margin-top:8px;">Channel mix at the time of the audit — organic was still the largest channel by volume, but the only one trending down over the prior quarter.</p>
+
+        <div class="case-section">
+          <h4>How I'd Measure It</h4>
+          <p>Organic sessions recovering toward baseline within 60–90 days of the fixes shipping, position recovery on the 12 tracked keywords in Search Console, and click-through rate improvement once the meta description rollout is live.</p>
+        </div>
+
+        <div class="chips">
+          <span class="chip">GA4 channel segmentation</span>
+          <span class="chip">Search Console analysis</span>
+          <span class="chip">Keyword gap analysis</span>
+          <span class="chip">Impact/effort prioritization</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills &amp; Tools</h2>
+      <div class="idx">02 / CAPABILITIES</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h4>Content &amp; Strategy</h4>
+        <ul>
+          <li>Content pillar development</li>
+          <li>Editorial calendars</li>
+          <li>Brand voice &amp; messaging</li>
+          <li>Campaign briefs</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <h4>Social &amp; Channels</h4>
+        <ul>
+          <li>Instagram, TikTok, Meta Ads</li>
+          <li>Hootsuite scheduling</li>
+          <li>Community management</li>
+          <li>Launch campaign planning</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <h4>Analytics &amp; SEO</h4>
+        <ul>
+          <li>Google Data Analytics Certificate</li>
+          <li>SEO &amp; Web Analytics Certificate — Digital School of Marketing</li>
+          <li>Google Analytics (GA4) &amp; Search Console</li>
+          <li>SEMrush keyword &amp; competitor research</li>
+          <li>On/off-page SEO audits</li>
+          <li>KPI reporting &amp; dashboards</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <div class="idx">03 / TRACK RECORD</div>
+    </div>
+    <div class="exp-row">
+      <div>
+        <div class="exp-role">Marketing Intern</div>
+        <div class="exp-org">Dazela Holdings — digital campaigns, SEO audits, GA &amp; SEMrush reporting</div>
+      </div>
+      <div class="exp-date">JUN 2024 – JUL 2026</div>
+    </div>
+    <div class="exp-row">
+      <div>
+        <div class="exp-role">Brand Representative</div>
+        <div class="exp-org">Connexit Promotions &amp; Events — on-site campaigns, lead generation</div>
+      </div>
+      <div class="exp-date">JAN 2019 – AUG 2019</div>
+    </div>
+    <div class="exp-row">
+      <div>
+        <div class="exp-role">Customer Service Agent</div>
+        <div class="exp-org">CCI Global — customer data analysis &amp; retention</div>
+      </div>
+      <div class="exp-date">AUG 2019 – JAN 2020</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Looking for a marketing or data analyst who can plan, execute, and measure — let's talk.</h2>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:ashleythabilemngadi@gmail.com">ashleythabilemngadi@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/thabile-mngadi-25a747191" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="fine">DURBAN, SOUTH AFRICA — PORTFOLIO LAST UPDATED AUG 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
